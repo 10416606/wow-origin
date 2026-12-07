@@ -141,7 +141,7 @@ export function createAdapter(
 export function createWowContextResolver(
   registry: AccountSessionRegistry,
   lxTrackUrlResolver?: LxTrackUrlResolver,
-  allowDownload = false
+  allowDownload: boolean | (() => boolean) = true
 ): ResolveWowContext {
   return async ({ authorization, request }) => {
     const token = extractAuthorizationToken(authorization);
@@ -180,7 +180,7 @@ export function createWowContextResolver(
       ].map(option => [option.key, option])).values()],
       accountName: account.name,
       stateless: account.stateless,
-      allowDownload
+      allowDownload: typeof allowDownload === 'function' ? allowDownload() : allowDownload
     };
   };
 }
